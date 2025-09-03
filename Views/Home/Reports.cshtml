@@ -1,0 +1,32 @@
+﻿
+<h2>Reports</h2>
+
+<form method="get" action="/Reports/Index">
+    <label>Filter by Lecturer</label>
+    <input type="text" name="LecturerName" />
+
+    <label>Month</label>
+    <input type="month" name="Month" />
+
+    <button type="submit">Filter</button>
+</form>
+
+<table>
+    <tr>
+        <th>Lecturer</th>
+        <th>Total Claims</th>
+        <th>Approved</th>
+        <th>Rejected</th>
+        <th>Total Paid</th>
+    </tr>
+    @foreach (var report in Model.Reports)
+    {
+        <tr>
+            <td>@report.LecturerName</td>
+            <td>@report.TotalClaims</td>
+            <td>@report.Approved</td>
+            <td>@report.Rejected</td>
+            <td>@report.TotalPaid</td>
+        </tr>
+    }
+</table>

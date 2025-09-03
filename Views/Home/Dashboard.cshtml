@@ -1,0 +1,23 @@
+﻿@{
+    ViewData["Title"] = "Home Page";
+}
+
+<div class="dashboard">
+    <h2>Welcome, @User.Identity.Name</h2>
+
+    <nav>
+        <ul>
+            <li><a href="/Claims/Create">Submit Claim</a></li>
+            <li><a href="/Claims/MyClaims">View Claims</a></li>
+            <li><a href="/Claims/Upload">Upload Documents</a></li>
+            <li><a href="/Reports">Reports</a></li>
+            <li><a href="/Account/Logout">Logout</a></li>
+        </ul>
+    </nav>
+
+    <div class="notifications">
+        <h3>Notifications</h3>
+        <p>You have @Model.PendingClaims pending claims.</p>
+    </div>
+</div>
+

@@ -1,0 +1,23 @@
+﻿
+<form method="post" action="/Claims/Create">
+    <h2>Submit Monthly Claim</h2>
+
+    <label>Month & Year</label>
+    <input type="month" name="ClaimMonth" required />
+
+    <label>Hours Worked</label>
+    <input type="number" name="HoursWorked" required />
+
+    <label>Hourly Rate</label>
+    <input type="number" name="HourlyRate" value="@Model.HourlyRate" readonly />
+
+    <label>Total</label>
+    <input type="text" name="TotalAmount" value="@Model.TotalAmount" readonly />
+
+    <label>Upload Supporting Documents</label>
+    <input type="file" name="Documents" />
+
+    <button type="submit">Submit</button>
+    <button type="reset">Cancel</button>
+</form>
+

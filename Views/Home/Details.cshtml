@@ -1,0 +1,18 @@
+﻿
+<h2>Claim Details</h2>
+<p>Lecturer: @Model.LecturerName</p>
+<p>Month: @Model.Month</p>
+<p>Hours: @Model.Hours</p>
+<p>Total: @Model.Total</p>
+<p>Status: @Model.Status</p>
+
+@if (User.IsInRole("Admin"))
+{
+    <form method="post" action="/Claims/Approve/@Model.ClaimId">
+        <button type="submit">Approve</button>
+    </form>
+    <form method="post" action="/Claims/Reject/@Model.ClaimId">
+        <input type="text" name="Reason" placeholder="Reason for rejection" required />
+        <button type="submit">Reject</button>
+    </form>
+}
